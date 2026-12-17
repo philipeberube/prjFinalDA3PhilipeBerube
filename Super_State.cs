@@ -13,24 +13,19 @@ namespace prjFinalDA3PhilipeBerube
 
         public string Name => throw new NotImplementedException();
 
-        public void Eat_Apple()
+        public void Eat_Apple(Player player)
         {
-            throw new NotImplementedException();
+            player.Heal();
         }
 
-        public void Hit_Ghost()
+        public void Hit_Ghost(Player player)
         {
-            throw new NotImplementedException();
+            player.State = Normal_State.Instance;
         }
 
-        public void Take_Damage()
+        public void Take_Diamond(Player player)
         {
-            throw new NotImplementedException();
-        }
-
-        public void Take_Diamond()
-        {
-            throw new NotImplementedException();
+            player.Diamonds += 2;
         }
     }
 }

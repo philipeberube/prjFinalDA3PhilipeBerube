@@ -9,9 +9,9 @@ namespace prjFinalDA3PhilipeBerube
 {
     public sealed class Player : Entity
     {
-        public int Energy { get; private set; } = 100;
+        public int Energy { get; set; } = 100;
         public int MaxEnergy { get; private set; } = 100;
-        public int Diamonds { get; private set; } = 0;
+        public int Diamonds { get; set; } = 0;
         public int Lives { get; private set; } = 3;
         public bool Use_Diamonds { get; private set; } = false;
         public Direction Current_Dirrection { get; set; } = Direction.NONE;
@@ -50,10 +50,7 @@ namespace prjFinalDA3PhilipeBerube
         {
 
         }
-        public void Take_Damage() 
-        { 
-
-        }
+        
 
         public void Heal()
         {

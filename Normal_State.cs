@@ -8,30 +8,29 @@ namespace prjFinalDA3PhilipeBerube
 {
     public sealed class Normal_State : IState
     {
-        private Normal_State() { }
 
+        private Normal_State() { }
+        
+        
         public static Normal_State Instance { get; } = new Normal_State();
 
         public string Name => throw new NotImplementedException();
 
-        public void Eat_Apple()
+        public void Eat_Apple(Player player)
         {
-            throw new NotImplementedException();
+            player.Heal();
+            player.State = Super_State.Instance;
         }
 
-        public void Hit_Ghost()
+        public void Hit_Ghost(Player player)
         {
-            throw new NotImplementedException();
+            int damage = RNG.GetInstance().Next(20, 31);
+            player.Lose_Energy(damage);
         }
 
-        public void Take_Damage()
+        public void Take_Diamond(Player player)
         {
-            throw new NotImplementedException();
-        }
-
-        public void Take_Diamond()
-        {
-            throw new NotImplementedException();
+            player.Diamonds += 1;
         }
     }
 }
