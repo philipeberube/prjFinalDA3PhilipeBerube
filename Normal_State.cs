@@ -14,7 +14,7 @@ namespace prjFinalDA3PhilipeBerube
         
         public static Normal_State Instance { get; } = new Normal_State();
 
-        public string Name => throw new NotImplementedException();
+        public string Name => "Normal State";
 
         public void Eat_Apple(Player player)
         {

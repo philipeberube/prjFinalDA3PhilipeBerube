@@ -8,10 +8,11 @@ using System.Threading.Tasks;
 namespace prjFinalDA3PhilipeBerube
 {
     public class Maze
-    {
+    {   
+        // 10 row x 12 col
         private readonly string[] layout = 
         {
-            // 10 row x 12 col
+            
             "############", // row 1
             "#P..#G.I...#", // row 2
             "#...#.....A#", // row 3
@@ -49,9 +50,6 @@ namespace prjFinalDA3PhilipeBerube
                         case 'A':
                             entity = new Apple(row,col);
                             break;
-                        case 'P':
-                            entity = new Player(row,col);
-                            break;
                         case 'D':
                             entity = new Door(row,col);
                             break;
@@ -65,9 +63,11 @@ namespace prjFinalDA3PhilipeBerube
                             entity = null;
                             break;
                     }
+                    if (entity != null) Entities.Add(entity);
+                    if (layout[row][col] == 'P') Player = new Player(row, col);
                 }
             }
-            //if (Player == null) throw new InvalidOperationException("The map must have a player!");
+            if (Player == null) throw new InvalidOperationException("The map must have a player!");
         }
         public bool Check_Maze_Bounds(int next_Row, int next_Col)
         {
@@ -111,6 +111,7 @@ namespace prjFinalDA3PhilipeBerube
                 Player.Hit_Ghost();
                 Entities.Remove(next);
             }
+
             return true;
         }
         public void Draw(Graphics g, int tileSize)
@@ -120,7 +121,7 @@ namespace prjFinalDA3PhilipeBerube
                 entity.Draw(g, tileSize);
             }
             
-            //Player.Draw(g, tileSize);
+            Player.Draw(g, tileSize);
         }
     }
 

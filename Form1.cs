@@ -13,7 +13,7 @@ namespace prjFinalDA3PhilipeBerube
     public partial class Form1 : Form
     {
 
-        private const int TileSize = 120; // 6 * 8
+        private const int TileSize = 48; // 10 * 12
 
         private readonly Label status = new Label();
 
@@ -95,7 +95,7 @@ namespace prjFinalDA3PhilipeBerube
             int row = maze.Player.Row;
             int col = maze.Player.Col;
 
-            // i will get KeyData up - down - left - right
+            
             switch (keyData)
             {
                 case Keys.Up:
@@ -121,7 +121,7 @@ namespace prjFinalDA3PhilipeBerube
         }
         private void UpdateStatus()
         {
-            status.Text = $"Lives:  | Suplies: /40 | ";
+            status.Text = $"Lives: {maze.Player.Lives} | Diamonds: {maze.Player.Diamonds} /40 | {maze.Player.State.Name} ";
         }
 
 

@@ -11,7 +11,7 @@ namespace prjFinalDA3PhilipeBerube
         private Super_State() { }
         public static Super_State Instance { get; } = new Super_State();
 
-        public string Name => throw new NotImplementedException();
+        public string Name => "Super State";
 
         public void Eat_Apple(Player player)
         {
