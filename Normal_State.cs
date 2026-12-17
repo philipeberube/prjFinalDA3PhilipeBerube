@@ -12,6 +12,8 @@ namespace prjFinalDA3PhilipeBerube
 
         public static Normal_State Instance { get; } = new Normal_State();
 
+        public string Name => throw new NotImplementedException();
+
         public void Eat_Apple()
         {
             throw new NotImplementedException();
@@ -23,6 +25,11 @@ namespace prjFinalDA3PhilipeBerube
         }
 
         public void Take_Damage()
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Take_Diamond()
         {
             throw new NotImplementedException();
         }

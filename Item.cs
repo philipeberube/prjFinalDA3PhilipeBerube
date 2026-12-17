@@ -9,7 +9,6 @@ namespace prjFinalDA3PhilipeBerube
 {
     public class Item : Entity
     {
-        
         public Item(int row, int col) : base(row, col)
         {
         }

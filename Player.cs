@@ -9,21 +9,52 @@ namespace prjFinalDA3PhilipeBerube
 {
     public sealed class Player : Entity
     {
-        private int Energy { get; set; } = 100;
-        private int MaxEnergy { get; set; } = 100;
-        private int Diamonds { get; set; } = 0;
-        private int Lives { get; set; } = 3;
-        private bool Use_Diamonds { get; set; } = false;
-        private Direction Current_Dirrection { get; set; } = Direction.NONE;
-        private IState State { get; set; } = Normal_State.Instance;
+        public int Energy { get; private set; } = 100;
+        public int MaxEnergy { get; private set; } = 100;
+        public int Diamonds { get; private set; } = 0;
+        public int Lives { get; private set; } = 3;
+        public bool Use_Diamonds { get; private set; } = false;
+        public Direction Current_Dirrection { get; set; } = Direction.NONE;
+        public IState State { get; set; } = Normal_State.Instance;
 
         public Player(int row, int col) : base(row, col) { }
+
+        public void Move(int row, int col) 
+        {
+            Row = row; 
+            Col = col;
+        }
+
+        public void Get_Velocity()
+        {
+            int next_Row;
+            int next_Col;
+            next_Row = Row;
+            next_Col = Col;
+            
+        }
+
         
 
-        public override void Draw(Graphics g, int size)
-        {
-            throw new NotImplementedException();
+        public void Can_Pass_Through() 
+        { 
+             
         }
+
+        public void Eat_Apple()
+        {
+
+        }
+       
+        public void Hit_Ghost()
+        {
+
+        }
+        public void Take_Damage() 
+        { 
+
+        }
+
         public void Heal()
         {
             Energy = MaxEnergy;
@@ -54,9 +85,13 @@ namespace prjFinalDA3PhilipeBerube
                 if (Diamonds >= 0 && Use_Diamonds == true)
                 {
                     Diamonds -= door.Cost;
-                    Maze.RemoveEntity(door.Row,door.Col);
+                    
                 }
             }
+        }
+        public override void Draw(Graphics g, int size)
+        {
+            throw new NotImplementedException();
         }
     }
 }   
