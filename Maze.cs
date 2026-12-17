@@ -44,7 +44,7 @@ namespace prjFinalDA3PhilipeBerube
                     switch (layout[row][col]) 
                     {
                         case '#':
-                            //entity = new Wall(row, col);
+                            entity = new Wall(row, col);
                             break;
                         case 'A':
                             entity = new Apple(row,col);
@@ -67,7 +67,7 @@ namespace prjFinalDA3PhilipeBerube
                     }
                 }
             }
-            if (Player == null) throw new InvalidOperationException("The map must have a player!");
+            //if (Player == null) throw new InvalidOperationException("The map must have a player!");
         }
         public bool Check_Maze_Bounds(int next_Row, int next_Col)
         {
@@ -91,7 +91,11 @@ namespace prjFinalDA3PhilipeBerube
             if (next is Wall) return false;
             
 
-            // if next = supply
+            if (next is Diamond)
+            {
+                Player.Take_Diamond();
+                Entities.Remove(next);
+            }
             if (next is Apple)
             {
                 Player.Eat_Apple();
@@ -115,8 +119,8 @@ namespace prjFinalDA3PhilipeBerube
             {
                 entity.Draw(g, tileSize);
             }
-
-            Player.Draw(g, tileSize);
+            
+            //Player.Draw(g, tileSize);
         }
     }
 

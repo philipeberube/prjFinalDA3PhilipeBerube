@@ -13,7 +13,7 @@ namespace prjFinalDA3PhilipeBerube
     public partial class Form1 : Form
     {
 
-        private const int TileSize = 120; // 10 * 12
+        private const int TileSize = 120; // 6 * 8
 
         private readonly Label status = new Label();
 
@@ -65,25 +65,25 @@ namespace prjFinalDA3PhilipeBerube
         {
             // new Maze()
             maze = new Maze();
-            //maze.Won += (sender, e) =>
-            //{
-            //    UpdateStatus();
-            //    board.Invalidate();
-            //    MessageBox.Show(this, "You reached the escape pod!", "You win!");
-            //};
+            maze.Won += (sender, e) =>
+            {
+                UpdateStatus();
+                board.Invalidate();
+                MessageBox.Show(this, "You reached the escape pod!", "You win!");
+            };
 
 
 
-            //maze.Lost += (sender, e) =>
-            //{
-            //    UpdateStatus();
-            //    board.Invalidate();
-            //    MessageBox.Show(this, "You Lost all your Lives!", "Game Over!");
-            //};
+            maze.Lost += (sender, e) =>
+            {
+                UpdateStatus();
+                board.Invalidate();
+                MessageBox.Show(this, "You Lost all your Lives!", "Game Over!");
+            };
 
             //update status
             UpdateStatus();
-            //board.Invalidate();
+            board.Invalidate();
             // restart my controls
             ActiveControl = null;
             Focus();
@@ -116,21 +116,21 @@ namespace prjFinalDA3PhilipeBerube
             }
             maze.MovePlayer(row, col);
             UpdateStatus();
-            //board.Invalidate();
+            board.Invalidate();
             return true;
         }
         private void UpdateStatus()
         {
-            status.Text = $"Lives: {maze.Player.Lives} | Suplies: {maze.Player.Diamonds}/40 | {maze.Player.State.Name}";
+            status.Text = $"Lives:  | Suplies: /40 | ";
         }
 
 
-        private sealed class GameBoard
+        private sealed class GameBoard : Panel
         {
             public GameBoard()
             {
-                //TabStop = false;
-                //DoubleBuffered = true;
+                TabStop = false;
+                DoubleBuffered = true;
             }
         }
     }

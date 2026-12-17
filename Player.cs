@@ -36,21 +36,31 @@ namespace prjFinalDA3PhilipeBerube
 
         
 
-        public void Can_Pass_Through() 
-        { 
-             
+        public void Can_Pass_Through(Entity entity) 
+        {
+            if (entity is Door door)
+            {
+                if (Diamonds >= door.Cost) 
+                { 
+                    Use_Diamonds = true;
+                }
+            }
+            
         }
 
         public void Eat_Apple()
         {
-
+            State.Eat_Apple(this);
         }
        
         public void Hit_Ghost()
         {
-
+            State.Hit_Ghost(this);
         }
-        
+        public void Take_Diamond() 
+        {
+            State.Take_Diamond(this);
+        }
 
         public void Heal()
         {
@@ -88,7 +98,11 @@ namespace prjFinalDA3PhilipeBerube
         }
         public override void Draw(Graphics g, int size)
         {
-            throw new NotImplementedException();
+            Rectangle r = Tile(size);
+            Brush body = new SolidBrush(Color.Plum);
+            Brush visor = new SolidBrush(Color.White);
+            g.FillEllipse(body, r.X + 5, r.Y + 5, r.Width - 10, r.Height - 10);
+            g.FillEllipse(visor, r.X + 13, r.Y + 12, r.Width - 26, 8);
         }
     }
 }   

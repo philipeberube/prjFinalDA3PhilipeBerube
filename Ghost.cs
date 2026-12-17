@@ -16,7 +16,10 @@ namespace prjFinalDA3PhilipeBerube
 
         public override void Draw(Graphics g, int size)
         {
-            throw new NotImplementedException();
+            Rectangle r = Tile(size);
+            Brush brush = new SolidBrush(Color.White);
+
+            g.FillEllipse(brush, r.X + 2, r.Y + 2, r.Width - 4, r.Height - 4);
         }
     }
 }
